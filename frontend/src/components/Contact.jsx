@@ -22,8 +22,14 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus({ type: 'error', message: 'Please fill out all required fields.' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setStatus({ type: 'error', message: 'Please enter a valid email address.' });
       return;
     }
 
@@ -31,11 +37,16 @@ const Contact = () => {
     setStatus(null);
 
     try {
-      const result = await submitContactForm(formData);
+      const result = await submitContactForm({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim()
+      });
       setLoading(false);
 
       if (result.success) {
-        setStatus({ type: 'success', message: result.message });
+        setStatus({ type: 'success', message: result.message || 'Your message has been sent successfully!' });
         setFormData({ name: '', email: '', subject: '', message: '' });
 
         // Trigger celebratory confetti
@@ -45,11 +56,11 @@ const Contact = () => {
           origin: { y: 0.6 }
         });
       } else {
-        setStatus({ type: 'error', message: 'Failed to submit form. Please try again.' });
+        setStatus({ type: 'error', message: result.message || 'Failed to submit message. Please try again.' });
       }
     } catch (err) {
       setLoading(false);
-      setStatus({ type: 'error', message: 'An unexpected error occurred.' });
+      setStatus({ type: 'error', message: 'An unexpected error occurred while submitting your message.' });
     }
   };
 
