@@ -213,7 +213,7 @@ const Contact = () => {
               
               <div className="space-y-4">
                 <a
-                  href="mailto:chaitanya.gubbala@example.com"
+                  href="mailto:chaitanyasaikrishnagubbala@gmail.com"
                   className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/80 border border-white/10 hover:border-cyan-500/50 transition-all group"
                 >
                   <div className="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 group-hover:scale-110 transition-transform">
@@ -222,7 +222,7 @@ const Contact = () => {
                   <div>
                     <span className="text-[10px] font-mono text-slate-400 uppercase">Email Address</span>
                     <p className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">
-                      chaitanya.gubbala@example.com
+                      chaitanyasaikrishnagubbala@gmail.com
                     </p>
                   </div>
                 </a>
