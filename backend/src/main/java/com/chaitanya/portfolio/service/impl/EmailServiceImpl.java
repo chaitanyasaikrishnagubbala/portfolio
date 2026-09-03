@@ -37,20 +37,17 @@ public class EmailServiceImpl implements EmailService {
     }
 
     @Override
-    public void sendContactEmail(ContactRequestDTO request) {
+    public boolean sendContactEmail(ContactRequestDTO request) {
         if (!emailEnabled) {
-            log.info("Email notifications are disabled by configuration. Skipping email send.");
-            return;
+            log.info("Email notifications are disabled by configuration.");
+            return true;
         }
 
-        // Graceful handling if SMTP credentials/password are not set locally
+        // Validate that SMTP password is configured
         if (mailPassword == null || mailPassword.trim().isEmpty()) {
-            log.warn("MAIL_PASSWORD environment variable is not configured. Email notification for visitor [{}] ({}) logged below instead of sending via SMTP:",
-                    request.name(), request.email());
-            log.info("--- PENDING EMAIL NOTIFICATION ---\nTo: {}\nFrom: {}\nReply-To: {}\nSubject: New Portfolio Message from {}\nBody:\nName: {}\nEmail: {}\nSubject: {}\nMessage:\n{}\n-----------------------------------",
-                    recipientEmail, senderEmail, request.email(), request.name(), request.name(), request.email(),
-                    request.subject() != null ? request.subject() : "N/A", request.message());
-            return;
+            String missingConfigMsg = "SMTP password (MAIL_PASSWORD) is not configured in production environment variables. Please set MAIL_PASSWORD on your backend host (e.g., Render Dashboard).";
+            log.error("Email delivery failed: {}", missingConfigMsg);
+            throw new IllegalStateException(missingConfigMsg);
         }
 
         try {
@@ -58,7 +55,7 @@ public class EmailServiceImpl implements EmailService {
             mailMessage.setFrom(senderEmail);
             mailMessage.setTo(recipientEmail);
             mailMessage.setReplyTo(request.email());
-            
+
             String subjectText = request.subject() != null && !request.subject().isBlank()
                     ? "New Portfolio Message: " + request.subject() + " (from " + request.name() + ")"
                     : "New Portfolio Message from " + request.name();
@@ -75,17 +72,19 @@ public class EmailServiceImpl implements EmailService {
             bodyBuilder.append("--------------------------------------------------\n");
             bodyBuilder.append(request.message()).append("\n");
             bodyBuilder.append("--------------------------------------------------\n\n");
-            bodyBuilder.append("Direct Reply: You can reply directly to this email to respond to ").append(request.email()).append(".");
+            bodyBuilder.append("Direct Reply: Reply directly to this email to contact ").append(request.email()).append(".");
 
             mailMessage.setText(bodyBuilder.toString());
 
             mailSender.send(mailMessage);
             log.info("Successfully sent email notification for contact submission by [{}] ({}) to {}",
                     request.name(), request.email(), recipientEmail);
+            return true;
 
         } catch (Exception e) {
-            log.error("Error occurred while sending email notification via JavaMailSender for [{}] ({}): {}",
+            log.error("Failed to deliver email notification via JavaMailSender for [{}] ({}): {}",
                     request.name(), request.email(), e.getMessage(), e);
+            throw new IllegalStateException("Email delivery failed via SMTP: " + e.getMessage(), e);
         }
     }
 }
