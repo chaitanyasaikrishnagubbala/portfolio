@@ -245,7 +245,7 @@ const Contact = () => {
               
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/chaitanyasaikrishnagubbala"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
@@ -255,7 +255,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
@@ -265,7 +265,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://leetcode.com"
+                  href="https://leetcode.com/u/Chaitanya_-4123/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-amber-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
@@ -275,7 +275,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://codechef.com"
+                  href="https://www.codechef.com/users/chaitanya_ssai"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-orange-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"

@@ -27,7 +27,7 @@ const Footer = () => {
           {/* Social Links Bar */}
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com"
+              href="https://github.com/chaitanyasaikrishnagubbala"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500 transition-all cursor-pointer"
@@ -36,7 +36,7 @@ const Footer = () => {
               <FaGithub className="text-lg" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-blue-400 hover:border-blue-500 transition-all cursor-pointer"
@@ -45,7 +45,7 @@ const Footer = () => {
               <FaLinkedin className="text-lg" />
             </a>
             <a
-              href="https://leetcode.com"
+              href="https://leetcode.com/u/Chaitanya_-4123/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500 transition-all cursor-pointer"
@@ -54,7 +54,7 @@ const Footer = () => {
               <SiLeetcode className="text-lg" />
             </a>
             <a
-              href="https://codechef.com"
+              href="https://www.codechef.com/users/chaitanya_ssai"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-orange-400 hover:border-orange-500 transition-all cursor-pointer"
@@ -63,7 +63,7 @@ const Footer = () => {
               <SiCodechef className="text-lg" />
             </a>
             <a
-              href="mailto:chaitanya.gubbala@example.com"
+              href="mailto:chaitanyasaikrishnagubbala@gmail.com"
               className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 transition-all cursor-pointer"
               aria-label="Email"
             >

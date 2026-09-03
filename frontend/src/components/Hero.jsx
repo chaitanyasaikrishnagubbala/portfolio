@@ -134,7 +134,7 @@ const Hero = () => {
             <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">Connect:</span>
             <div className="flex items-center gap-3">
               <a
-                href="https://github.com"
+                href="https://github.com/chaitanyasaikrishnagubbala"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
@@ -143,7 +143,7 @@ const Hero = () => {
                 <FaGithub className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
@@ -152,7 +152,7 @@ const Hero = () => {
                 <FaLinkedin className="w-5 h-5" />
               </a>
               <a
-                href="https://leetcode.com"
+                href="https://leetcode.com/u/Chaitanya_-4123/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode Profile"
@@ -161,7 +161,7 @@ const Hero = () => {
                 <SiLeetcode className="w-5 h-5" />
               </a>
               <a
-                href="https://codechef.com"
+                href="https://www.codechef.com/users/chaitanya_ssai"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="CodeChef Profile"
@@ -170,7 +170,7 @@ const Hero = () => {
                 <SiCodechef className="w-5 h-5" />
               </a>
               <a
-                href="mailto:chaitanya.gubbala@example.com"
+                href="mailto:chaitanyasaikrishnagubbala@gmail.com"
                 aria-label="Email Contact"
                 className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 hover:bg-slate-800 transition-all cursor-pointer"
               >
