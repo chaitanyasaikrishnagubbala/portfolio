@@ -9,7 +9,7 @@ const fallbackTimeline = [
   {
     id: 1,
     year: '2026',
-    title: '300+ DSA Problems Solved',
+    title: 'DSA Problem Solving',
     category: 'Algorithmic Problem Solving',
     color: 'text-amber-400 border-amber-500/40 bg-amber-500/10',
     description: 'Mastered Arrays, Strings, Trees, Graphs, Dynamic Programming, Two Pointers, and Binary Search algorithms on LeetCode & GeeksforGeeks.',

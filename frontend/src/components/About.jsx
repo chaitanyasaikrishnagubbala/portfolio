@@ -6,7 +6,7 @@ import { SiSpringboot, SiReact, SiMysql } from 'react-icons/si';
 const keyHighlights = [
   {
     icon: FaBrain,
-    title: '300+ DSA Problems Solved',
+    title: 'DSA Problem Solving',
     desc: 'Deep understanding of Data Structures, Algorithms, and algorithmic optimization on LeetCode & CodeChef.',
     color: 'from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30'
   },
@@ -125,7 +125,7 @@ const About = () => {
                 I am a Computer Science Engineering student passionate about Backend Development, Full Stack Development, Data Structures & Algorithms, and Software Engineering. I enjoy building production-ready applications using <strong className="text-blue-400">Java</strong>, <strong className="text-green-400">Spring Boot</strong>, <strong className="text-cyan-400">React</strong>, and <strong className="text-purple-400">MySQL</strong>.
               </p>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Having solved over 300+ DSA problems across platforms like LeetCode and CodeChef, I continuously refine my skills in software architecture, RESTful API design, database normalization, and reactive user interfaces.
+                Having solved DSA problems across platforms like LeetCode and CodeChef, I continuously refine my skills in software architecture, RESTful API design, database normalization, and reactive user interfaces.
               </p>
             </div>
 
