@@ -1,15 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaLock, FaUser, FaShieldAlt, FaArrowRight } from 'react-icons/fa';
-import { login } from '../../services/authService';
+import { FaLock, FaUser, FaShieldAlt, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { checkSession, login } from '../../services/authService';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [statusLoading, setStatusLoading] = useState(true);
+  const [envStatus, setEnvStatus] = useState({
+    configured: true,
+    apiAvailable: true,
+    missing: [],
+  });
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    checkSession().then((session) => {
+      if (!active) return;
+      if (session.authenticated) {
+        navigate('/admin', { replace: true });
+        return;
+      }
+      setEnvStatus({
+        configured: session.configured,
+        apiAvailable: session.apiAvailable,
+        missing: session.missing || [],
+      });
+      setStatusLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +46,7 @@ const AdminLogin = () => {
     setLoading(false);
 
     if (result.success) {
-      navigate('/admin');
+      navigate('/admin', { replace: true });
     } else {
       setError(result.error || 'Authentication failed. Please check your credentials.');
     }
@@ -28,7 +54,6 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-[#0B1120] text-slate-100 flex items-center justify-center p-4 selection:bg-blue-500/30 selection:text-cyan-300 relative overflow-hidden">
-      {/* Background Decorative Blobs */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -38,7 +63,6 @@ const AdminLogin = () => {
         transition={{ duration: 0.6 }}
         className="w-full max-w-md bg-slate-950/80 border border-white/10 rounded-2xl p-8 shadow-2xl backdrop-blur-xl relative z-10 space-y-6"
       >
-        {/* Header */}
         <div className="text-center space-y-2">
           <div className="inline-flex p-3 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 text-cyan-400 border border-cyan-500/30 shadow-glow-cyan mb-2">
             <FaShieldAlt className="text-3xl" />
@@ -47,11 +71,39 @@ const AdminLogin = () => {
             Portfolio <span className="text-gradient">Admin Panel</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400">
-            Log in to manage your portfolio projects and dynamic data
+            Edit <code className="text-cyan-300">portfolio.json</code> and publish via GitHub Actions → Vercel
           </p>
         </div>
 
-        {/* Error Notification */}
+        {!statusLoading && !envStatus.apiAvailable && (
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs space-y-1.5 text-left">
+            <div className="flex items-center gap-2 font-bold text-amber-300">
+              <FaExclamationTriangle />
+              <span>Admin API not running in this environment</span>
+            </div>
+            <p className="leading-relaxed">
+              The serverless auth endpoint (<code className="text-white">/api/auth/login</code>) runs on Vercel (or locally via <code className="text-white">vercel dev</code>). No GitHub tokens or passwords are stored in browser code.
+            </p>
+          </div>
+        )}
+
+        {!statusLoading && envStatus.apiAvailable && !envStatus.configured && (
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs space-y-2 text-left">
+            <div className="flex items-center gap-2 font-bold text-amber-300">
+              <FaExclamationTriangle />
+              <span>Vercel Environment Variables Required</span>
+            </div>
+            <p className="leading-relaxed">
+              Add these <strong>server-side</strong> environment variables in Vercel → Project Settings → Environment Variables:
+            </p>
+            <ul className="list-disc list-inside font-mono text-[11px] text-amber-100 space-y-0.5">
+              {envStatus.missing.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {error && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -62,7 +114,6 @@ const AdminLogin = () => {
           </motion.div>
         )}
 
-        {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4 text-left">
           <div>
             <label className="block text-xs font-mono text-slate-300 uppercase tracking-wider mb-2">
@@ -106,7 +157,7 @@ const AdminLogin = () => {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || statusLoading}
             className="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold text-sm shadow-glow-blue hover:shadow-glow-purple transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
@@ -120,7 +171,6 @@ const AdminLogin = () => {
           </button>
         </form>
 
-        {/* Footer Link */}
         <div className="pt-4 border-t border-white/10 text-center">
           <Link
             to="/"

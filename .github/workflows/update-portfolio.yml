@@ -1,0 +1,93 @@
+name: Update Portfolio Data
+
+on:
+  # Triggered securely from the Vercel Admin API (never with tokens in browser JS)
+  workflow_dispatch:
+    inputs:
+      portfolio_json:
+        description: 'Full validated JSON payload for frontend/public/data/portfolio.json'
+        required: true
+        type: string
+      commit_message:
+        description: 'Optional short commit summary'
+        required: false
+        type: string
+        default: 'chore(content): update portfolio data via admin dashboard'
+
+  # Validate direct commits or pull requests that modify portfolio.json
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/public/data/portfolio.json'
+      - '.github/scripts/validate-portfolio.mjs'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'frontend/public/data/portfolio.json'
+      - '.github/scripts/validate-portfolio.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-content-update
+  cancel-in-progress: false
+
+jobs:
+  validate-only:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate portfolio.json
+        run: node .github/scripts/validate-portfolio.mjs frontend/public/data/portfolio.json
+
+  validate-and-commit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate & normalize incoming JSON
+        env:
+          PORTFOLIO_JSON: ${{ inputs.portfolio_json }}
+        run: |
+          node .github/scripts/validate-portfolio.mjs --from-env --write frontend/public/data/portfolio.json
+
+      - name: Commit & push updated portfolio.json
+        env:
+          COMMIT_MSG: ${{ inputs.commit_message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet -- frontend/public/data/portfolio.json; then
+            echo "No changes detected in portfolio.json — skipping commit."
+            exit 0
+          fi
+
+          SAFE_MSG="$(printf '%s' "${COMMIT_MSG:-chore(content): update portfolio data via admin dashboard}" | tr '\r\n' ' ' | cut -c1-120)"
+          git add -- frontend/public/data/portfolio.json
+          git commit -m "$SAFE_MSG"
+          git push origin main

@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-26T18:00:00.000Z"
+  },
+  "profile": {
+    "fullName": "Gubbala Chaitanya Sai Krishna",
+    "shortName": "G. Chaitanya Sai",
+    "role": "Java Backend Developer | Aspiring Software Engineer",
+    "typingRoles": [
+      "Java Backend Developer",
+      "Aspiring Software Engineer",
+      "Spring Boot & Microservices Builder",
+      "Distributed Systems Enthusiast",
+      "Problem Solver & CSE Student"
+    ],
+    "summary": "Computer Science Engineering student focused on Java backend development and software engineering. Interested in building scalable applications and distributed systems.",
+    "bio": "I am a third-year B.Tech Computer Science and Engineering student (5th semester) at LBRCE focused on Java backend development and software engineering. I enjoy designing scalable applications, clean REST APIs, and distributed systems using Java, Spring Boot, Microservices, Apache Kafka, and MySQL.",
+    "extendedBio": "With a strong foundation in Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks, and System Design, I continuously build backend systems emphasizing reliability, service discovery, and clean layered architecture.",
+    "educationDegree": "B.Tech Computer Science and Engineering",
+    "college": "LBRCE",
+    "collegeFullName": "Lakireddy Bali Reddy College of Engineering (LBRCE)",
+    "cgpa": "9.16",
+    "graduationStatus": "Third year, CSE, 5th semester.",
+    "location": "Andhra Pradesh, India",
+    "availabilityBadge": "Open to Software Engineering & Internship Roles",
+    "email": "chaitanyasaikrishnagubbala@gmail.com",
+    "resumeUrl": "",
+    "dsaSolved": "300+",
+    "githubUrl": "https://github.com/chaitanyasaikrishnagubbala",
+    "linkedinUrl": "https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/",
+    "leetcodeUrl": "https://leetcode.com/u/Chaitanya_-4123/",
+    "codechefUrl": "https://www.codechef.com/users/chaitanya_ssai",
+    "codechefHandle": "chaitanya_ssai"
+  },
+  "skills": [
+    { "id": "skill-java", "name": "Java", "category": "languages", "level": 92, "description": "Core Java, OOP, Collections, Multithreading, Streams API", "sortOrder": 1 },
+    { "id": "skill-python", "name": "Python", "category": "languages", "level": 78, "description": "Scripting, problem solving, and automation fundamentals", "sortOrder": 2 },
+    { "id": "skill-js-lang", "name": "JavaScript", "category": "languages", "level": 82, "description": "ES6+, async/await, DOM APIs, and modern web logic", "sortOrder": 3 },
+    { "id": "skill-sql", "name": "SQL", "category": "languages", "level": 88, "description": "Complex queries, joins, indexing, transactions, and normalization", "sortOrder": 4 },
+    { "id": "skill-spring-boot", "name": "Spring Boot", "category": "backend", "level": 92, "description": "Production-ready REST services, configuration, and security", "sortOrder": 5 },
+    { "id": "skill-spring-mvc", "name": "Spring MVC", "category": "backend", "level": 86, "description": "Controller routing, request mapping, validation, and exception handling", "sortOrder": 6 },
+    { "id": "skill-rest-apis", "name": "REST APIs", "category": "backend", "level": 92, "description": "Resource modeling, HTTP semantics, DTO design, and API versioning", "sortOrder": 7 },
+    { "id": "skill-jdbc", "name": "JDBC", "category": "backend", "level": 84, "description": "Low-level database connectivity, prepared statements, and pooling", "sortOrder": 8 },
+    { "id": "skill-hibernate", "name": "Hibernate", "category": "backend", "level": 85, "description": "ORM entity mapping, relationships, lazy loading, and caching", "sortOrder": 9 },
+    { "id": "skill-spring-data-jpa", "name": "Spring Data JPA", "category": "backend", "level": 88, "description": "Repository abstractions, custom JPQL queries, and pagination", "sortOrder": 10 },
+    { "id": "skill-microservices", "name": "Microservices", "category": "backend", "level": 84, "description": "Spring Cloud, Eureka discovery, API Gateway, and OpenFeign communication", "sortOrder": 11 },
+    { "id": "skill-kafka", "name": "Apache Kafka", "category": "backend", "level": 72, "description": "Event-driven messaging, producers, consumers, and async decoupling", "sortOrder": 12 },
+    { "id": "skill-mysql", "name": "MySQL", "category": "database", "level": 90, "description": "Relational schema design, indexing, ACID transactions, and tuning", "sortOrder": 13 },
+    { "id": "skill-postgresql", "name": "PostgreSQL (learning)", "category": "database", "level": 60, "description": "Currently exploring advanced SQL features, indexing, and MVCC", "sortOrder": 14 },
+    { "id": "skill-html", "name": "HTML", "category": "frontend", "level": 90, "description": "Semantic markup, accessibility, and clean document structure", "sortOrder": 15 },
+    { "id": "skill-css", "name": "CSS", "category": "frontend", "level": 86, "description": "Flexbox, Grid, responsive layouts, and modern styling", "sortOrder": 16 },
+    { "id": "skill-js-fe", "name": "JavaScript", "category": "frontend", "level": 82, "description": "Interactive browser logic, state updates, and client API calls", "sortOrder": 17 },
+    { "id": "skill-react", "name": "React", "category": "frontend", "level": 84, "description": "Hooks, component architecture, routing, and state management", "sortOrder": 18 },
+    { "id": "skill-dsa", "name": "Data Structures and Algorithms", "category": "core", "level": 88, "description": "Arrays, trees, graphs, dynamic programming, and complexity analysis", "sortOrder": 19 },
+    { "id": "skill-oop", "name": "OOP", "category": "core", "level": 92, "description": "Encapsulation, abstraction, inheritance, polymorphism, and SOLID", "sortOrder": 20 },
+    { "id": "skill-dbms", "name": "DBMS", "category": "core", "level": 88, "description": "ER modeling, normalization, concurrency control, and indexing", "sortOrder": 21 },
+    { "id": "skill-os", "name": "Operating Systems", "category": "core", "level": 82, "description": "Processes, threads, scheduling, deadlocks, and memory management", "sortOrder": 22 },
+    { "id": "skill-cn", "name": "Computer Networks", "category": "core", "level": 80, "description": "TCP/IP, HTTP/HTTPS, DNS, routing, and client-server communication", "sortOrder": 23 },
+    { "id": "skill-system-design", "name": "System Design", "category": "core", "level": 76, "description": "Scalability, caching, load balancing, and distributed architecture basics", "sortOrder": 24 },
+    { "id": "skill-git", "name": "Git", "category": "tools", "level": 88, "description": "Branching, rebasing, conflict resolution, and version control", "sortOrder": 25 },
+    { "id": "skill-github", "name": "GitHub", "category": "tools", "level": 90, "description": "Repositories, pull requests, workflows, and collaboration", "sortOrder": 26 },
+    { "id": "skill-postman", "name": "Postman", "category": "tools", "level": 90, "description": "REST endpoint testing, collections, and request debugging", "sortOrder": 27 },
+    { "id": "skill-maven", "name": "Maven", "category": "tools", "level": 86, "description": "Dependency management, build lifecycle, and packaging", "sortOrder": 28 },
+    { "id": "skill-intellij", "name": "IntelliJ IDEA", "category": "tools", "level": 92, "description": "Primary IDE for Java, Spring Boot, and debugging", "sortOrder": 29 },
+    { "id": "skill-vscode", "name": "VS Code", "category": "tools", "level": 88, "description": "Lightweight editor for frontend and scripting workflows", "sortOrder": 30 }
+  ],
+  "projects": [
+    {
+      "id": "proj-movie-booking",
+      "title": "Movie Ticket Booking System",
+      "subtitle": "Java Backend Application",
+      "description": "A Java and Spring Boot backend application for cinema ticket reservation with relational MySQL persistence and clean RESTful architecture.",
+      "longDescription": "Designed as a layered Spring Boot backend application backed by MySQL. Supports movie listings, show scheduling, seat availability tracking, and transactional booking workflows to ensure reliable ticket reservations without double-booking.",
+      "stack": ["Java", "Spring Boot", "MySQL"],
+      "features": [
+        "RESTful backend APIs built with Spring Boot",
+        "Normalized MySQL schema for movies, shows, seats, and bookings",
+        "Transactional booking flow for data consistency",
+        "Layered Controller, Service, and Repository architecture"
+      ],
+      "architecture": [
+        "Spring Boot REST controllers handling booking and showtime workflows",
+        "Service layer managing business validation and transactional safety",
+        "MySQL relational database with structured foreign-key relationships"
+      ],
+      "githubUrl": "https://github.com/chaitanyasaikrishnagubbala",
+      "demoUrl": "",
+      "imageUrl": "",
+      "status": "Completed",
+      "sortOrder": 1
+    },
+    {
+      "id": "proj-microservices-ecommerce",
+      "title": "Microservices-Based E-Commerce System",
+      "subtitle": "Distributed Spring Cloud Architecture",
+      "description": "A distributed e-commerce backend featuring independent Order and Payment microservices with service discovery, API Gateway routing, and OpenFeign inter-service communication.",
+      "longDescription": "Architected using Java, Spring Boot, and Spring Cloud to model real-world distributed backend systems. Netflix Eureka manages dynamic service discovery, Spring Cloud API Gateway provides a unified entry point, and OpenFeign enables declarative inter-service calls between Order and Payment services.",
+      "stack": ["Java", "Spring Boot", "Spring Cloud", "Netflix Eureka", "API Gateway", "OpenFeign"],
+      "features": [
+        "Order and Payment microservices",
+        "Service discovery via Netflix Eureka",
+        "Centralized routing with API Gateway",
+        "Declarative inter-service communication using OpenFeign"
+      ],
+      "architecture": [
+        "Client requests routed through Spring Cloud API Gateway",
+        "Order and Payment services registered with Netflix Eureka Server",
+        "Synchronous inter-service calls executed via OpenFeign clients"
+      ],
+      "githubUrl": "https://github.com/chaitanyasaikrishnagubbala",
+      "demoUrl": "",
+      "imageUrl": "",
+      "status": "Completed",
+      "sortOrder": 2
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-java-se-21",
+      "title": "Java SE 21 Fundamentals",
+      "issuer": "Oracle",
+      "date": "2025",
+      "credentialUrl": "",
+      "description": "Core Java language fundamentals, object-oriented programming, and standard libraries.",
+      "sortOrder": 1
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-btech",
+      "degree": "B.Tech Computer Science and Engineering",
+      "institution": "Lakireddy Bali Reddy College of Engineering (LBRCE)",
+      "location": "Mylavaram, Andhra Pradesh",
+      "duration": "Third year, CSE, 5th semester",
+      "scoreLabel": "CGPA",
+      "score": "9.16",
+      "highlight": "Focused on Java backend development, DSA, DBMS, and distributed systems",
+      "description": "Pursuing B.Tech in Computer Science and Engineering at LBRCE with a strong academic record (9.16 CGPA) and hands-on backend engineering projects.",
+      "sortOrder": 1
+    },
+    {
+      "id": "edu-inter",
+      "degree": "Intermediate (MPC - Maths, Physics, Chemistry)",
+      "institution": "State Board of Intermediate Education",
+      "location": "Andhra Pradesh",
+      "duration": "2020 - 2022",
+      "scoreLabel": "Percentage",
+      "score": "95%",
+      "highlight": "Strong mathematical and analytical foundation",
+      "description": "Completed Higher Secondary Education with emphasis on Mathematics, Physics, and analytical problem solving.",
+      "sortOrder": 2
+    },
+    {
+      "id": "edu-ssc",
+      "degree": "Secondary School Certificate (SSC)",
+      "institution": "State Board of Secondary Education",
+      "location": "Andhra Pradesh",
+      "duration": "2019 - 2020",
+      "scoreLabel": "Percentage",
+      "score": "85%",
+      "highlight": "Academic distinction",
+      "description": "Built strong fundamentals across mathematics and science disciplines.",
+      "sortOrder": 3
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-microservices",
+      "title": "Microservices & Distributed Backend Architecture",
+      "category": "Backend Engineering",
+      "description": "Built a microservices-based e-commerce backend with Order and Payment services, Netflix Eureka discovery, API Gateway routing, and OpenFeign communication.",
+      "year": "2026",
+      "highlights": [
+        "Service discovery with Netflix Eureka",
+        "Inter-service calls via OpenFeign",
+        "Centralized API Gateway entry point"
+      ],
+      "color": "text-green-400 border-green-500/40 bg-green-500/10",
+      "sortOrder": 1
+    },
+    {
+      "id": "ach-dsa",
+      "title": "Consistent DSA Problem Solving",
+      "category": "Algorithmic Problem Solving",
+      "description": "Regularly solving Data Structures and Algorithms problems across LeetCode and CodeChef to strengthen problem-solving speed and system thinking.",
+      "year": "2025",
+      "highlights": [
+        "Active on LeetCode (Chaitanya_-4123)",
+        "Active on CodeChef (chaitanya_ssai)",
+        "Focus on optimal time and space complexity"
+      ],
+      "color": "text-amber-400 border-amber-500/40 bg-amber-500/10",
+      "sortOrder": 2
+    },
+    {
+      "id": "ach-academics",
+      "title": "Academic Excellence (9.16 CGPA)",
+      "category": "Academics",
+      "description": "Maintaining a 9.16 CGPA in B.Tech Computer Science and Engineering at LBRCE (Third year, 5th semester).",
+      "year": "2025",
+      "highlights": [
+        "Strong CS core: DSA, OOP, DBMS, OS, CN",
+        "Applied coursework in Spring Boot & SQL projects"
+      ],
+      "color": "text-orange-400 border-orange-500/40 bg-orange-500/10",
+      "sortOrder": 3
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-java-backend",
+      "title": "Java Backend Developer",
+      "type": "Internship / Entry-Level Roles",
+      "details": [
+        "Spring Boot, Spring MVC & REST APIs",
+        "Microservices & Apache Kafka",
+        "MySQL, Hibernate & Spring Data JPA"
+      ],
+      "color": "from-green-500/20 to-emerald-500/20 text-green-400 border-green-500/40",
+      "sortOrder": 1
+    },
+    {
+      "id": "exp-swe-intern",
+      "title": "Software Engineering Internship",
+      "type": "Internship Opportunities",
+      "details": [
+        "Data Structures & Algorithms",
+        "OOP, DBMS, OS & Computer Networks",
+        "Clean layered architecture & testing"
+      ],
+      "color": "from-blue-500/20 to-indigo-500/20 text-blue-400 border-blue-500/40",
+      "sortOrder": 2
+    },
+    {
+      "id": "exp-distributed",
+      "title": "Distributed Systems & Backend Engineering",
+      "type": "Scalable Applications",
+      "details": [
+        "Spring Cloud, Eureka & API Gateway",
+        "OpenFeign inter-service communication",
+        "System Design fundamentals"
+      ],
+      "color": "from-purple-500/20 to-cyan-500/20 text-purple-400 border-purple-500/40",
+      "sortOrder": 3
+    }
+  ],
+  "customSections": []
+}

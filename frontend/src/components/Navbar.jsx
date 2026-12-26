@@ -1,25 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { FaFileDownload, FaCode } from 'react-icons/fa';
 import { useScrollSpy } from '../hooks/useScrollSpy';
-
-const navItems = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'education', label: 'Education' },
-  { id: 'experience', label: 'Opportunities' },
-  { id: 'contact', label: 'Contact' },
-];
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Navbar = () => {
+  const { profile, certifications, customSections } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+
+  const navItems = useMemo(() => {
+    const items = [
+      { id: 'hero', label: 'Home' },
+      { id: 'about', label: 'About' },
+      { id: 'skills', label: 'Skills' },
+      { id: 'projects', label: 'Projects' },
+      { id: 'achievements', label: 'Achievements' },
+      { id: 'education', label: 'Education' },
+    ];
+    if (certifications && certifications.length > 0) {
+      items.push({ id: 'certifications', label: 'Certifications' });
+    }
+    items.push({ id: 'experience', label: 'Opportunities' });
+    if (customSections && customSections.length > 0) {
+      customSections.forEach((sec) => {
+        items.push({ id: `section-${sec.id}`, label: sec.title });
+      });
+    }
+    items.push({ id: 'contact', label: 'Contact' });
+    return items;
+  }, [certifications, customSections]);
+
   const activeSection = useScrollSpy(
     navItems.map((item) => item.id),
     120
@@ -28,7 +41,6 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
-
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
@@ -49,12 +61,10 @@ const Navbar = () => {
     }
   };
 
-  const handleDownloadResume = () => {
-    // Generate resume / download trigger
-    const link = document.createElement('a');
-    link.href = '#contact';
-    link.onclick = () => handleNavClick('contact');
-    window.open('/resume.pdf', '_blank') || handleNavClick('contact');
+  const handleResumeClick = (e) => {
+    if (profile?.resumeUrl) return;
+    e.preventDefault();
+    handleNavClick('contact');
   };
 
   return (
@@ -88,10 +98,10 @@ const Navbar = () => {
             </div>
             <div className="flex flex-col text-left">
               <span className="font-bold text-lg tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-                G. Chaitanya Sai
+                {profile?.shortName || 'G. Chaitanya Sai'}
               </span>
               <span className="text-[10px] tracking-widest text-slate-400 font-mono uppercase">
-                Full Stack Java Dev
+                Java Backend Dev
               </span>
             </div>
           </button>
@@ -104,7 +114,7 @@ const Navbar = () => {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-200 cursor-pointer ${
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -124,18 +134,16 @@ const Navbar = () => {
           {/* Resume CTA & Mobile Toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('contact');
-              }}
+              href={profile?.resumeUrl || '#contact'}
+              target={profile?.resumeUrl ? '_blank' : undefined}
+              rel={profile?.resumeUrl ? 'noopener noreferrer' : undefined}
+              onClick={handleResumeClick}
               className="hidden sm:flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-glow-blue hover:shadow-glow-purple hover:scale-105 transition-all duration-200"
             >
               <FaFileDownload className="text-sm" />
               <span>Resume</span>
             </a>
 
-            {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-white"
@@ -157,7 +165,7 @@ const Navbar = () => {
             transition={{ duration: 0.25 }}
             className="fixed top-[65px] left-0 right-0 bg-[#0B1120]/95 backdrop-blur-xl border-b border-white/10 z-30 lg:hidden overflow-hidden shadow-2xl"
           >
-            <div className="px-6 py-6 flex flex-col gap-3">
+            <div className="px-6 py-6 flex flex-col gap-3 max-h-[80vh] overflow-y-auto">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -176,13 +184,16 @@ const Navbar = () => {
                 );
               })}
               <div className="pt-3 border-t border-white/10 flex justify-center">
-                <button
-                  onClick={handleDownloadResume}
+                <a
+                  href={profile?.resumeUrl || '#contact'}
+                  target={profile?.resumeUrl ? '_blank' : undefined}
+                  rel={profile?.resumeUrl ? 'noopener noreferrer' : undefined}
+                  onClick={handleResumeClick}
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-sm shadow-glow-blue"
                 >
                   <FaFileDownload />
                   <span>Download Resume</span>
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>

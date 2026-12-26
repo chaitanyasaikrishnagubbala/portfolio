@@ -1,40 +1,103 @@
-import axiosInstance from '../api/axiosInstance';
-import { handleApiError } from '../utils/apiHelpers';
+/**
+ * Admin session authentication via server-side HttpOnly cookies.
+ * Zero credentials or tokens are stored in localStorage, sessionStorage, or the JS bundle.
+ */
 
-const TOKEN_KEY = 'portfolio_admin_token';
-const USER_KEY = 'portfolio_admin_user';
-
-export const login = async (username, password) => {
+export const checkSession = async () => {
   try {
-    const response = await axiosInstance.post('/auth/login', { username, password });
-    const apiResponse = response.data;
-    
-    if (apiResponse.success && apiResponse.data) {
-      const { token, username, role } = apiResponse.data;
-      localStorage.setItem(TOKEN_KEY, token);
-      localStorage.setItem(USER_KEY, JSON.stringify({ username, role }));
-      return { success: true, data: apiResponse.data, error: null };
+    const response = await fetch('/api/auth/me', {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        authenticated: false,
+        configured: false,
+        githubConfigured: false,
+        apiAvailable: false,
+        missing: [],
+        user: null,
+      };
     }
-    return { success: false, data: null, error: apiResponse.message || 'Login failed' };
-  } catch (error) {
-    return { success: false, data: null, error: handleApiError(error) };
+
+    const data = await response.json();
+    return {
+      authenticated: Boolean(data.authenticated),
+      configured: Boolean(data.configured),
+      githubConfigured: Boolean(data.githubConfigured),
+      apiAvailable: true,
+      missing: Array.isArray(data.missing) ? data.missing : [],
+      user: data.user || null,
+    };
+  } catch {
+    return {
+      authenticated: false,
+      configured: false,
+      githubConfigured: false,
+      apiAvailable: false,
+      missing: [],
+      user: null,
+    };
   }
 };
 
-export const logout = () => {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
+export const login = async (username, password) => {
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ username: username.trim(), password }),
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        success: false,
+        user: null,
+        error:
+          'Admin API endpoint (/api/auth/login) is unavailable in this environment. Deploy to Vercel or run "vercel dev" locally.',
+      };
+    }
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      return {
+        success: false,
+        user: null,
+        error: data.message || 'Authentication failed.',
+      };
+    }
+
+    return {
+      success: true,
+      user: data.user,
+      githubConfigured: Boolean(data.githubConfigured),
+      error: null,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      user: null,
+      error: error?.message || 'Network error while signing in.',
+    };
+  }
 };
 
-export const getToken = () => {
-  return localStorage.getItem(TOKEN_KEY);
-};
-
-export const isAuthenticated = () => {
-  return !!getToken();
-};
-
-export const getCurrentUser = () => {
-  const user = localStorage.getItem(USER_KEY);
-  return user ? JSON.parse(user) : null;
+export const logout = async () => {
+  try {
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include',
+    });
+  } catch {
+    // Best-effort cookie clear
+  }
 };

@@ -6,6 +6,10 @@ import { FaGithub, FaExternalLinkAlt, FaCheckCircle, FaServer, FaLayerGroup } fr
 const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
 
+  const stack = Array.isArray(project.stack) ? project.stack : [];
+  const features = Array.isArray(project.features) ? project.features : [];
+  const architecture = Array.isArray(project.architecture) ? project.architecture : [];
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
@@ -49,49 +53,57 @@ const ProjectModal = ({ project, onClose }) => {
 
           {/* Body */}
           <div className="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
-            {/* Description */}
+            {project.imageUrl && (
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                className="w-full max-h-64 object-cover rounded-xl border border-white/10"
+              />
+            )}
+
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               {project.longDescription || project.description}
             </p>
 
-            {/* Stack Pill Badges */}
-            <div className="space-y-2">
-              <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider">Tech Stack & Architecture</h4>
-              <div className="flex flex-wrap gap-2">
-                {project.stack?.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 rounded-lg bg-slate-900 border border-blue-500/30 text-cyan-300 text-xs font-mono font-medium flex items-center gap-1.5"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                    {tech}
-                  </span>
-                ))}
+            {stack.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider">Tech Stack & Architecture</h4>
+                <div className="flex flex-wrap gap-2">
+                  {stack.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 rounded-lg bg-slate-900 border border-blue-500/30 text-cyan-300 text-xs font-mono font-medium flex items-center gap-1.5"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Key Features List */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider">Key Features & Modules</h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {project.features?.map((feature, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                    <FaCheckCircle className="text-cyan-400 text-sm shrink-0 mt-0.5" />
-                    <span className="text-xs text-slate-200">{feature}</span>
-                  </div>
-                ))}
+            {features.length > 0 && (
+              <div className="space-y-3">
+                <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider">Key Features & Modules</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {features.map((feature, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                      <FaCheckCircle className="text-cyan-400 text-sm shrink-0 mt-0.5" />
+                      <span className="text-xs text-slate-200">{feature}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Backend Endpoints & Database Architecture */}
-            {project.architecture && project.architecture.length > 0 && (
+            {architecture.length > 0 && (
               <div className="space-y-3 p-4 rounded-xl bg-slate-950 border border-purple-500/30 font-mono text-xs text-slate-300">
                 <div className="flex items-center gap-2 text-purple-400 font-bold border-b border-white/10 pb-2">
                   <FaServer />
-                  <span>REST API Controller & Database Schema</span>
+                  <span>System Architecture & Notes</span>
                 </div>
                 <ul className="space-y-1.5 text-[11px] text-slate-400">
-                  {project.architecture.map((item, idx) => (
+                  {architecture.map((item, idx) => (
                     <li key={idx} className="flex items-center gap-2">
                       <span className="text-green-400">►</span>
                       <span>{item}</span>
@@ -104,24 +116,28 @@ const ProjectModal = ({ project, onClose }) => {
 
           {/* Modal Footer Actions */}
           <div className="p-6 bg-slate-900/90 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-xs hover:bg-slate-700 flex items-center gap-2 transition-all cursor-pointer"
-            >
-              <FaGithub className="text-base" />
-              <span>View Source Code</span>
-            </a>
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-xs shadow-glow-blue flex items-center gap-2 transition-all hover:scale-105 cursor-pointer"
-            >
-              <FaExternalLinkAlt className="text-xs" />
-              <span>Live Application Preview</span>
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-xs hover:bg-slate-700 flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <FaGithub className="text-base" />
+                <span>View Source Code</span>
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-xs shadow-glow-blue flex items-center gap-2 transition-all hover:scale-105 cursor-pointer"
+              >
+                <FaExternalLinkAlt className="text-xs" />
+                <span>Live Application Preview</span>
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

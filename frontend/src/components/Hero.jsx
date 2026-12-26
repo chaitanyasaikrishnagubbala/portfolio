@@ -1,47 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope, FaCodeBranch, FaFileDownload, FaArrowRight, FaTerminal } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFileDownload, FaArrowRight, FaTerminal } from 'react-icons/fa';
 import { SiLeetcode, SiCodechef, SiSpringboot, SiReact, SiMysql } from 'react-icons/si';
-
-const roles = [
-  'Full Stack Java Developer',
-  'Spring Boot REST API Specialist',
-  'React Frontend Architect',
-  '300+ DSA Problems Solved',
-  'Backend System Builder'
-];
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Hero = () => {
+  const { profile, skills } = usePortfolio();
+
+  const fullName = profile?.fullName || 'Gubbala Chaitanya Sai Krishna';
+  const nameParts = fullName.trim().split(' ');
+  const lastLine = nameParts.length > 2 ? nameParts.slice(-2).join(' ') : '';
+  const firstLine = lastLine ? nameParts.slice(0, -2).join(' ') : fullName;
+
+  const typingRoles = (profile?.typingRoles && profile.typingRoles.length > 0)
+    ? profile.typingRoles
+    : [profile?.role || 'Java Backend Developer | Aspiring Software Engineer'];
+
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(100);
+  const [typingSpeed, setTypingSpeed] = useState(90);
 
   useEffect(() => {
-    const targetRole = roles[currentRoleIndex];
+    const safeIndex = currentRoleIndex % typingRoles.length;
+    const targetRole = typingRoles[safeIndex] || '';
 
     const handleTyping = () => {
       if (!isDeleting) {
-        setCurrentText(targetRole.substring(0, currentText.length + 1));
-        setTypingSpeed(90);
-
-        if (currentText === targetRole) {
-          setTimeout(() => setIsDeleting(true), 1800);
+        const nextText = targetRole.substring(0, currentText.length + 1);
+        setCurrentText(nextText);
+        setTypingSpeed(80);
+        if (nextText === targetRole) {
+          setTypingSpeed(1600);
+          setIsDeleting(true);
         }
       } else {
-        setCurrentText(targetRole.substring(0, currentText.length - 1));
-        setTypingSpeed(45);
-
-        if (currentText === '') {
+        const nextText = targetRole.substring(0, currentText.length - 1);
+        setCurrentText(nextText);
+        setTypingSpeed(40);
+        if (nextText === '') {
           setIsDeleting(false);
-          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+          setCurrentRoleIndex((prev) => (prev + 1) % typingRoles.length);
         }
       }
     };
 
     const timer = setTimeout(handleTyping, typingSpeed);
     return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentRoleIndex, typingSpeed]);
+  }, [currentText, isDeleting, currentRoleIndex, typingSpeed, typingRoles]);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -51,6 +57,17 @@ const Hero = () => {
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
+
+  const cgpa = profile?.cgpa || '9.16';
+  const college = profile?.college || 'LBRCE';
+  const gradStatus = profile?.graduationStatus || 'Third year, CSE, 5th semester.';
+  const dsaSolved = profile?.dsaSolved || '300+';
+  const topStack = skills?.slice(0, 3).map((s) => s.name);
+  const stackLine = topStack && topStack.length > 0
+    ? topStack.map((t) => `"${t}"`).join(', ')
+    : '"Java", "Spring Boot", "MySQL"';
+
+  const resumeHref = profile?.resumeUrl || '#contact';
 
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
@@ -70,7 +87,7 @@ const Hero = () => {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
             </span>
             <span className="text-xs font-mono text-cyan-300 tracking-wide uppercase">
-              Available for Full-Time & Internship Roles
+              {profile?.availabilityBadge || 'Open to Software Engineering & Internship Roles'}
             </span>
           </div>
 
@@ -80,14 +97,14 @@ const Hero = () => {
               Hello, I'm
             </h2>
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
-              Gubbala Chaitanya <br className="hidden sm:inline" />
-              <span className="text-gradient">Sai Krishna</span>
+              {firstLine} {lastLine && <br className="hidden sm:inline" />}
+              {lastLine && <span className="text-gradient">{lastLine}</span>}
             </h1>
           </div>
 
           {/* Dynamic Typing Title */}
           <div className="h-12 flex items-center">
-            <div className="flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-mono font-medium text-slate-300">
+            <div className="flex items-center gap-2 text-lg sm:text-2xl lg:text-3xl font-mono font-medium text-slate-300">
               <FaTerminal className="text-blue-400 text-lg sm:text-xl shrink-0" />
               <span className="text-cyan-300">{currentText}</span>
               <span className="w-2.5 h-6 bg-purple-400 animate-pulse inline-block rounded-sm" />
@@ -96,7 +113,8 @@ const Hero = () => {
 
           {/* Subtext description */}
           <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed font-normal">
-            Building scalable backend systems using <strong className="text-blue-400 font-semibold">Spring Boot</strong> and creating modern, high-performance web interfaces with <strong className="text-purple-400 font-semibold">React.js</strong>. CSE Student with 300+ DSA problems solved & robust database architecture skills.
+            {profile?.summary ||
+              'Computer Science Engineering student focused on Java backend development and software engineering. Interested in building scalable applications and distributed systems.'}
           </p>
 
           {/* Action CTA Buttons */}
@@ -110,10 +128,14 @@ const Hero = () => {
             </button>
 
             <a
-              href="#contact"
+              href={resumeHref}
+              target={profile?.resumeUrl ? '_blank' : undefined}
+              rel={profile?.resumeUrl ? 'noopener noreferrer' : undefined}
               onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('contact');
+                if (!profile?.resumeUrl) {
+                  e.preventDefault();
+                  scrollToSection('contact');
+                }
               }}
               className="px-6 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-purple-500/50 text-slate-200 hover:text-white font-semibold text-sm backdrop-blur-md hover:bg-slate-800 transition-all duration-300 flex items-center gap-2 hover:scale-[1.03] cursor-pointer"
             >
@@ -133,49 +155,59 @@ const Hero = () => {
           <div className="pt-6 flex items-center gap-4 text-slate-400 border-t border-white/10">
             <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">Connect:</span>
             <div className="flex items-center gap-3">
-              <a
-                href="https://github.com/chaitanyasaikrishnagubbala"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <FaGithub className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-blue-400 hover:border-blue-500 hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <FaLinkedin className="w-5 h-5" />
-              </a>
-              <a
-                href="https://leetcode.com/u/Chaitanya_-4123/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LeetCode Profile"
-                className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500 hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <SiLeetcode className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.codechef.com/users/chaitanya_ssai"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="CodeChef Profile"
-                className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-orange-400 hover:border-orange-500 hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <SiCodechef className="w-5 h-5" />
-              </a>
-              <a
-                href="mailto:chaitanyasaikrishnagubbala@gmail.com"
-                aria-label="Email Contact"
-                className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <FaEnvelope className="w-5 h-5" />
-              </a>
+              {profile?.githubUrl && (
+                <a
+                  href={profile.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500 hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <FaGithub className="w-5 h-5" />
+                </a>
+              )}
+              {profile?.linkedinUrl && (
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-blue-400 hover:border-blue-500 hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <FaLinkedin className="w-5 h-5" />
+                </a>
+              )}
+              {profile?.leetcodeUrl && (
+                <a
+                  href={profile.leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LeetCode Profile"
+                  className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500 hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <SiLeetcode className="w-5 h-5" />
+                </a>
+              )}
+              {(profile?.codechefUrl || profile?.codechefHandle) && (
+                <a
+                  href={profile.codechefUrl || `https://www.codechef.com/users/${profile.codechefHandle}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="CodeChef Profile"
+                  className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-orange-400 hover:border-orange-500 hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <SiCodechef className="w-5 h-5" />
+                </a>
+              )}
+              {profile?.email && (
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email Contact"
+                  className="p-2.5 rounded-lg bg-slate-900/80 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <FaEnvelope className="w-5 h-5" />
+                </a>
+              )}
             </div>
           </div>
         </motion.div>
@@ -204,14 +236,14 @@ const Hero = () => {
               <code>
                 <span className="text-purple-400">@RestController</span>{'\n'}
                 <span className="text-purple-400">@RequestMapping</span>(<span className="text-green-400">"/api/v1/developer"</span>){'\n'}
-                <span className="text-blue-400">public class</span> <span className="text-yellow-300">ChaitanyaController</span> &#123;{'\n'}
-                {'  '}<span className="text-purple-400">@GetMapping</span>(<span className="text-green-400">"/stats"</span>){'\n'}
-                {'  '}<span className="text-blue-400">public</span> DeveloperStats <span className="text-cyan-300">getStats</span>() &#123;{'\n'}
-                {'    '}<span className="text-blue-400">return new</span> DeveloperStats({'\n'}
-                {'      '}<span className="text-orange-400">"Gubbala Chaitanya Sai Krishna"</span>,{'\n'}
-                {'      '}<span className="text-orange-400">"9.16 CGPA (B.Tech CSE)"</span>,{'\n'}
-                {'      '}<span className="text-orange-400">"300+ DSA Problems Solved"</span>,{'\n'}
-                {'      '}List.of(<span className="text-green-400">"Spring Boot"</span>, <span className="text-green-400">"React"</span>, <span className="text-green-400">"MySQL"</span>){'\n'}
+                <span className="text-blue-400">public class</span> <span className="text-yellow-300">ProfileController</span> &#123;{'\n'}
+                {'  '}<span className="text-purple-400">@GetMapping</span>(<span className="text-green-400">"/profile"</span>){'\n'}
+                {'  '}<span className="text-blue-400">public</span> Profile <span className="text-cyan-300">getProfile</span>() &#123;{'\n'}
+                {'    '}<span className="text-blue-400">return new</span> Profile({'\n'}
+                {'      '}<span className="text-orange-400">"{fullName}"</span>,{'\n'}
+                {'      '}<span className="text-orange-400">"{cgpa} CGPA ({college})"</span>,{'\n'}
+                {'      '}<span className="text-orange-400">"{gradStatus}"</span>,{'\n'}
+                {'      '}List.of(<span className="text-green-400">{stackLine}</span>){'\n'}
                 {'    '});{'\n'}
                 {'  '}&#125;{'\n'}
                 &#125;
@@ -238,17 +270,17 @@ const Hero = () => {
           {/* Floating Metric Badges */}
           <div className="absolute -bottom-6 -left-4 sm:left-2 bg-slate-900/90 border border-blue-500/30 px-4 py-2.5 rounded-xl shadow-glow-blue backdrop-blur-md flex items-center gap-3">
             <div className="p-2 rounded-lg bg-blue-500/20 text-blue-400 font-bold font-mono text-lg">
-              9.16
+              {cgpa}
             </div>
             <div className="text-left">
               <p className="text-xs font-semibold text-white">CGPA Score</p>
-              <p className="text-[10px] text-slate-400">LBRCE College</p>
+              <p className="text-[10px] text-slate-400">{college}</p>
             </div>
           </div>
 
           <div className="absolute -top-6 -right-2 sm:right-2 bg-slate-900/90 border border-purple-500/30 px-4 py-2.5 rounded-xl shadow-glow-purple backdrop-blur-md flex items-center gap-3">
             <div className="p-2 rounded-lg bg-purple-500/20 text-purple-400 font-bold font-mono text-lg">
-              300+
+              {dsaSolved}
             </div>
             <div className="text-left">
               <p className="text-xs font-semibold text-white">DSA Solved</p>

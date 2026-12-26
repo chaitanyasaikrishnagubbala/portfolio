@@ -1,12 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope, FaChevronUp, FaHeart } from 'react-icons/fa';
-import { SiLeetcode, SiCodechef, SiSpringboot, SiReact } from 'react-icons/si';
+import { SiLeetcode, SiCodechef, SiGithub, SiReact } from 'react-icons/si';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Footer = () => {
+  const { profile } = usePortfolio();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const fullName = profile?.fullName || 'Gubbala Chaitanya Sai Krishna';
+  const role = profile?.role || 'Java Backend Developer | Aspiring Software Engineer';
+  const email = profile?.email || 'chaitanyasaikrishnagubbala@gmail.com';
+  const githubUrl = profile?.githubUrl || 'https://github.com/chaitanyasaikrishnagubbala';
+  const linkedinUrl = profile?.linkedinUrl || 'https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/';
+  const leetcodeUrl = profile?.leetcodeUrl || 'https://leetcode.com/u/Chaitanya_-4123/';
+  const codechefUrl = profile?.codechefUrl || (profile?.codechefHandle ? `https://www.codechef.com/users/${profile.codechefHandle}` : 'https://www.codechef.com/users/chaitanya_ssai');
 
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#0B1120]/90 backdrop-blur-md pt-12 pb-8">
@@ -16,57 +27,25 @@ const Footer = () => {
           
           {/* Brand Info */}
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white tracking-tight">
-              Gubbala Chaitanya Sai Krishna
-            </h3>
-            <p className="text-xs text-slate-400 font-mono">
-              Full Stack Java Developer • Spring Boot & React Specialist
-            </p>
+            <h3 className="text-lg font-bold text-white tracking-tight">{fullName}</h3>
+            <p className="text-xs text-slate-400 font-mono">{role}</p>
           </div>
 
           {/* Social Links Bar */}
           <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/chaitanyasaikrishnagubbala"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500 transition-all cursor-pointer"
-              aria-label="GitHub"
-            >
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500 transition-all cursor-pointer" aria-label="GitHub">
               <FaGithub className="text-lg" />
             </a>
-            <a
-              href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-blue-400 hover:border-blue-500 transition-all cursor-pointer"
-              aria-label="LinkedIn"
-            >
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-blue-400 hover:border-blue-500 transition-all cursor-pointer" aria-label="LinkedIn">
               <FaLinkedin className="text-lg" />
             </a>
-            <a
-              href="https://leetcode.com/u/Chaitanya_-4123/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500 transition-all cursor-pointer"
-              aria-label="LeetCode"
-            >
+            <a href={leetcodeUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-500 transition-all cursor-pointer" aria-label="LeetCode">
               <SiLeetcode className="text-lg" />
             </a>
-            <a
-              href="https://www.codechef.com/users/chaitanya_ssai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-orange-400 hover:border-orange-500 transition-all cursor-pointer"
-              aria-label="CodeChef"
-            >
+            <a href={codechefUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-orange-400 hover:border-orange-500 transition-all cursor-pointer" aria-label="CodeChef">
               <SiCodechef className="text-lg" />
             </a>
-            <a
-              href="mailto:chaitanyasaikrishnagubbala@gmail.com"
-              className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 transition-all cursor-pointer"
-              aria-label="Email"
-            >
+            <a href={`mailto:${email}`} className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-500 transition-all cursor-pointer" aria-label="Email">
               <FaEnvelope className="text-lg" />
             </a>
           </div>
@@ -91,13 +70,13 @@ const Footer = () => {
               <SiReact className="text-xs" /> React
             </span>
             <span>+</span>
-            <span className="text-green-400 font-semibold flex items-center gap-1">
-              <SiSpringboot className="text-xs" /> Spring Boot
+            <span className="text-slate-200 font-semibold flex items-center gap-1">
+              <SiGithub className="text-xs" /> GitHub + Vercel
             </span>
           </div>
 
           <div className="font-mono text-slate-500 flex items-center gap-3">
-            <span>© 2026 Gubbala Chaitanya Sai Krishna. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} {fullName}. All rights reserved.</span>
             <span>•</span>
             <Link to="/admin/login" className="hover:text-cyan-400 transition-colors underline decoration-dashed">Admin Login</Link>
           </div>

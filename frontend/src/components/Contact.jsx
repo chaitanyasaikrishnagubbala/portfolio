@@ -1,20 +1,35 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { FaPaperPlane, FaGithub, FaLinkedin, FaEnvelope, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
+import { FaPaperPlane, FaGithub, FaLinkedin, FaEnvelope, FaCheckCircle, FaExclamationTriangle, FaMapMarkerAlt } from 'react-icons/fa';
 import { SiLeetcode, SiCodechef } from 'react-icons/si';
-import { submitContactForm } from '../services/api';
+import { usePortfolio } from '../context/PortfolioContext';
+
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || '';
 
 const Contact = () => {
+  const { profile } = usePortfolio();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
 
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null); // { type: 'success' | 'error', message: '' }
+  const [status, setStatus] = useState(null);
+
+  const email = profile?.email || 'chaitanyasaikrishnagubbala@gmail.com';
+  const githubUrl = profile?.githubUrl || 'https://github.com/chaitanyasaikrishnagubbala';
+  const linkedinUrl = profile?.linkedinUrl || 'https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/';
+  const leetcodeUrl = profile?.leetcodeUrl || 'https://leetcode.com/u/Chaitanya_-4123/';
+  const codechefUrl =
+    profile?.codechefUrl ||
+    (profile?.codechefHandle
+      ? `https://www.codechef.com/users/${profile.codechefHandle}`
+      : 'https://www.codechef.com/users/chaitanya_ssai');
+  const location = profile?.location || 'Andhra Pradesh, India';
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -22,13 +37,18 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    const name = formData.name.trim();
+    const senderEmail = formData.email.trim();
+    const subject = formData.subject.trim() || `Portfolio Inquiry from ${name}`;
+    const message = formData.message.trim();
+
+    if (!name || !senderEmail || !message) {
       setStatus({ type: 'error', message: 'Please fill out all required fields.' });
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email.trim())) {
+    if (!emailRegex.test(senderEmail)) {
       setStatus({ type: 'error', message: 'Please enter a valid email address.' });
       return;
     }
@@ -36,39 +56,43 @@ const Contact = () => {
     setLoading(true);
     setStatus(null);
 
-    try {
-      const result = await submitContactForm({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        subject: formData.subject.trim(),
-        message: formData.message.trim()
-      });
-      setLoading(false);
-
-      if (result.success) {
-        setStatus({ type: 'success', message: result.message || 'Your message has been sent successfully!' });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-
-        // Trigger celebratory confetti
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
+    if (FORMSPREE_ENDPOINT) {
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email: senderEmail, subject, message }),
         });
-      } else {
-        setStatus({ type: 'error', message: result.message || 'Failed to submit message. Please try again.' });
+        if (res.ok) {
+          setStatus({ type: 'success', message: 'Your message has been sent successfully!' });
+          setFormData({ name: '', email: '', subject: '', message: '' });
+          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+        } else {
+          setStatus({ type: 'error', message: 'Failed to send message. Please email me directly.' });
+        }
+      } catch {
+        setStatus({ type: 'error', message: 'Network error. Please email me directly.' });
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      setLoading(false);
-      setStatus({ type: 'error', message: 'An unexpected error occurred while submitting your message.' });
+      return;
     }
+
+    // Frontend-only mailto fallback (no backend required)
+    const mailBody = `Name: ${name}\nEmail: ${senderEmail}\n\n${message}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+    window.location.href = mailtoUrl;
+    setLoading(false);
+    setStatus({
+      type: 'success',
+      message: `Opening your email client to send this message to ${email}.`,
+    });
   };
 
   return (
     <section id="contact" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -80,17 +104,14 @@ const Contact = () => {
             <span>GET IN TOUCH</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Contact <span className="text-gradient">Chaitanya</span>
+            Contact <span className="text-gradient">Me</span>
           </h2>
           <p className="text-slate-400 text-base sm:text-lg">
             Have a job opportunity, project inquiry, or technical question? Send me a message below or connect via social media.
           </p>
         </motion.div>
 
-        {/* Contact Form & Social Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
-          
-          {/* Left Column: Glassmorphism Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -102,14 +123,15 @@ const Contact = () => {
               <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
-                  <p className="text-xs text-slate-400 font-mono mt-0.5">Connected to Spring Boot REST API Endpoint</p>
+                  <p className="text-xs text-slate-400 font-mono mt-0.5">
+                    {FORMSPREE_ENDPOINT ? 'Direct form delivery enabled' : 'Opens a pre-filled email draft'}
+                  </p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30">
                   <FaPaperPlane className="text-lg" />
                 </div>
               </div>
 
-              {/* Status Alert Banner */}
               {status && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
@@ -129,7 +151,6 @@ const Contact = () => {
                 </motion.div>
               )}
 
-              {/* Form Controls */}
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
@@ -143,6 +164,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="e.g. Alex Johnson"
                       required
+                      maxLength={100}
                       className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all"
                     />
                   </div>
@@ -158,6 +180,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="alex@company.com"
                       required
+                      maxLength={150}
                       className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all"
                     />
                   </div>
@@ -173,6 +196,7 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="e.g. Software Engineering Opportunity / Project Discussion"
+                    maxLength={200}
                     className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all"
                   />
                 </div>
@@ -188,6 +212,7 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="Write your message details here..."
                     required
+                    maxLength={2000}
                     className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all resize-none"
                   />
                 </div>
@@ -202,7 +227,7 @@ const Contact = () => {
                   ) : (
                     <>
                       <FaPaperPlane className="text-sm" />
-                      <span>Submit Form to REST API</span>
+                      <span>{FORMSPREE_ENDPOINT ? 'Send Message' : 'Compose Email'}</span>
                     </>
                   )}
                 </button>
@@ -210,7 +235,6 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Social Links & Direct Info */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -218,87 +242,58 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6"
           >
-            {/* Quick Contact Card */}
             <div className="bg-glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-6">
               <h3 className="text-xl font-bold text-white">Direct Connectivity</h3>
-              
               <div className="space-y-4">
                 <a
-                  href="mailto:chaitanyasaikrishnagubbala@gmail.com"
+                  href={`mailto:${email}`}
                   className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/80 border border-white/10 hover:border-cyan-500/50 transition-all group"
                 >
                   <div className="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 group-hover:scale-110 transition-transform">
                     <FaEnvelope className="text-xl" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-mono text-slate-400 uppercase">Email Address</span>
-                    <p className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">
-                      chaitanyasaikrishnagubbala@gmail.com
+                    <p className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors break-all">
+                      {email}
                     </p>
                   </div>
                 </a>
 
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/80 border border-white/10">
                   <div className="p-3 rounded-xl bg-purple-500/20 text-purple-400">
-                    <FaGithub className="text-xl" />
+                    <FaMapMarkerAlt className="text-xl" />
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-slate-400 uppercase">Location & Status</span>
-                    <p className="text-sm font-semibold text-white">Andhra Pradesh, India • Open to Relocate</p>
+                    <p className="text-sm font-semibold text-white">{location} • Open to Relocate</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Social & Coding Profiles */}
             <div className="bg-glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-4">
               <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider">Professional Profiles</h4>
-              
               <div className="grid grid-cols-2 gap-3">
-                <a
-                  href="https://github.com/chaitanyasaikrishnagubbala"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
-                >
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs">
                   <FaGithub className="text-lg text-white" />
                   <span>GitHub</span>
                 </a>
-
-                <a
-                  href="https://www.linkedin.com/in/chaitanya-sai-krishna-gubbala-01775a343/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
-                >
+                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs">
                   <FaLinkedin className="text-lg text-blue-400" />
                   <span>LinkedIn</span>
                 </a>
-
-                <a
-                  href="https://leetcode.com/u/Chaitanya_-4123/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-amber-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
-                >
+                <a href={leetcodeUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-amber-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs">
                   <SiLeetcode className="text-lg text-amber-400" />
                   <span>LeetCode</span>
                 </a>
-
-                <a
-                  href="https://www.codechef.com/users/chaitanya_ssai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-orange-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs"
-                >
+                <a href={codechefUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-white/10 hover:border-orange-500/50 hover:bg-slate-800 transition-all text-white font-medium text-xs">
                   <SiCodechef className="text-lg text-orange-400" />
                   <span>CodeChef</span>
                 </a>
               </div>
             </div>
-
           </motion.div>
-
         </div>
       </div>
     </section>
