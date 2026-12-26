@@ -14,6 +14,7 @@ const AdminLogin = () => {
     configured: true,
     apiAvailable: true,
     missing: [],
+    vercelEnv: null,
   });
   const navigate = useNavigate();
 
@@ -29,6 +30,7 @@ const AdminLogin = () => {
         configured: session.configured,
         apiAvailable: session.apiAvailable,
         missing: session.missing || [],
+        vercelEnv: session.vercelEnv || null,
       });
       setStatusLoading(false);
     });
@@ -91,16 +93,19 @@ const AdminLogin = () => {
           <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs space-y-2 text-left">
             <div className="flex items-center gap-2 font-bold text-amber-300">
               <FaExclamationTriangle />
-              <span>Vercel Environment Variables Required</span>
+              <span>Environment Variables Not Loaded in This Deployment</span>
             </div>
             <p className="leading-relaxed">
-              Add these <strong>server-side</strong> environment variables in Vercel → Project Settings → Environment Variables:
+              The live API ({envStatus.vercelEnv || 'current deployment'}) could not read:
             </p>
             <ul className="list-disc list-inside font-mono text-[11px] text-amber-100 space-y-0.5">
               {envStatus.missing.map((v) => (
                 <li key={v}>{v}</li>
               ))}
             </ul>
+            <p className="leading-relaxed text-amber-100/90">
+              If you already added them in Vercel, verify they are enabled for <strong>Production</strong> (no <code>VITE_</code> prefix) and click <strong>Deployments → Redeploy</strong> so this deployment picks them up.
+            </p>
           </div>
         )}
 
@@ -157,7 +162,7 @@ const AdminLogin = () => {
 
           <button
             type="submit"
-            disabled={loading || statusLoading}
+            disabled={loading || statusLoading || (envStatus.apiAvailable && !envStatus.configured)}
             className="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold text-sm shadow-glow-blue hover:shadow-glow-purple transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (

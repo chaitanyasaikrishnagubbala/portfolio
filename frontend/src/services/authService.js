@@ -31,6 +31,7 @@ export const checkSession = async () => {
       githubConfigured: Boolean(data.githubConfigured),
       apiAvailable: true,
       missing: Array.isArray(data.missing) ? data.missing : [],
+      vercelEnv: data.vercelEnv || null,
       user: data.user || null,
     };
   } catch {
@@ -40,6 +41,7 @@ export const checkSession = async () => {
       githubConfigured: false,
       apiAvailable: false,
       missing: [],
+      vercelEnv: null,
       user: null,
     };
   }

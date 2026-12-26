@@ -1,4 +1,4 @@
-import { verifySessionRequest, readJsonBody } from '../_auth.js';
+import { getAdminEnv, verifySessionRequest, readJsonBody } from '../_auth.js';
 
 const DEFAULT_REPO = 'chaitanyasaikrishnagubbala/portfolio';
 const DEFAULT_WORKFLOW = 'update-portfolio.yml';
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const githubToken = process.env.GITHUB_DISPATCH_TOKEN;
+  const { githubDispatchToken: githubToken } = getAdminEnv();
   if (!githubToken) {
     return res.status(503).json({
       success: false,

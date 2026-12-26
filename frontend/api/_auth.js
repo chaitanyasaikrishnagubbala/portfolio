@@ -3,6 +3,20 @@ import crypto from 'node:crypto';
 export const COOKIE_NAME = 'portfolio_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 
+const readEnv = (key) => {
+  const val = process.env[key];
+  return typeof val === 'string' ? val.trim() : '';
+};
+
+export const getAdminEnv = () => ({
+  username: readEnv('ADMIN_USERNAME'),
+  password: readEnv('ADMIN_PASSWORD'),
+  passwordHash: readEnv('ADMIN_PASSWORD_HASH'),
+  sessionSecret: readEnv('SESSION_SECRET'),
+  githubDispatchToken: readEnv('GITHUB_DISPATCH_TOKEN'),
+  vercelEnv: readEnv('VERCEL_ENV') || null,
+});
+
 const base64UrlEncode = (input) =>
   Buffer.from(input)
     .toString('base64')
@@ -16,13 +30,14 @@ const base64UrlDecode = (input) => {
 };
 
 export const getMissingEnvVars = ({ requireGitHub = false } = {}) => {
+  const env = getAdminEnv();
   const missing = [];
-  if (!process.env.ADMIN_USERNAME) missing.push('ADMIN_USERNAME');
-  if (!process.env.ADMIN_PASSWORD && !process.env.ADMIN_PASSWORD_HASH) {
+  if (!env.username) missing.push('ADMIN_USERNAME');
+  if (!env.password && !env.passwordHash) {
     missing.push('ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH)');
   }
-  if (!process.env.SESSION_SECRET) missing.push('SESSION_SECRET');
-  if (requireGitHub && !process.env.GITHUB_DISPATCH_TOKEN) {
+  if (!env.sessionSecret) missing.push('SESSION_SECRET');
+  if (requireGitHub && !env.githubDispatchToken) {
     missing.push('GITHUB_DISPATCH_TOKEN');
   }
   return missing;
@@ -39,19 +54,18 @@ export const safeEqual = (a, b) => {
 };
 
 export const verifyPassword = (inputPassword) => {
-  const hashEnv = process.env.ADMIN_PASSWORD_HASH;
-  if (hashEnv && hashEnv.includes(':')) {
-    const [salt, expectedHex] = hashEnv.split(':');
+  const { passwordHash, password } = getAdminEnv();
+  if (passwordHash && passwordHash.includes(':')) {
+    const [salt, expectedHex] = passwordHash.split(':');
     const derived = crypto.scryptSync(String(inputPassword), salt, 64).toString('hex');
     return safeEqual(derived, expectedHex);
   }
-  const plainEnv = process.env.ADMIN_PASSWORD;
-  if (!plainEnv) return false;
-  return safeEqual(inputPassword, plainEnv);
+  if (!password) return false;
+  return safeEqual(inputPassword, password);
 };
 
 export const createSessionToken = (username) => {
-  const secret = process.env.SESSION_SECRET;
+  const { sessionSecret } = getAdminEnv();
   const now = Math.floor(Date.now() / 1000);
   const payload = {
     sub: username,
@@ -60,7 +74,7 @@ export const createSessionToken = (username) => {
     exp: now + SESSION_TTL_SECONDS,
   };
   const payloadB64 = base64UrlEncode(JSON.stringify(payload));
-  const signature = sign(payloadB64, secret);
+  const signature = sign(payloadB64, sessionSecret);
   return `${payloadB64}.${signature}`;
 };
 
@@ -77,15 +91,15 @@ export const parseCookies = (cookieHeader = '') => {
 };
 
 export const verifySessionRequest = (req) => {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret) return null;
+  const { sessionSecret } = getAdminEnv();
+  if (!sessionSecret) return null;
 
   const cookies = parseCookies(req.headers?.cookie || '');
   const token = cookies[COOKIE_NAME];
   if (!token || !token.includes('.')) return null;
 
   const [payloadB64, signature] = token.split('.');
-  const expectedSig = sign(payloadB64, secret);
+  const expectedSig = sign(payloadB64, sessionSecret);
   if (!safeEqual(signature, expectedSig)) return null;
 
   try {
